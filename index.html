@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Happy Birthday 🎂</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #0f0f0f;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      section {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      button {
+        margin: 10px;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 25px;
+        background: #ff4da6;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      input[type="password"] {
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 10px;
+        width: 200px;
+        text-align: center;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* Slide container */
+      .slide {
+        width: 400px;
+        display: none;
+        opacity: 0;
+        transition: opacity 1s ease;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      /* Show slide */
+      .slide.show {
+        display: block;
+        opacity: 1;
+      }
+
+      /* Image container */
+      .slide img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        border-radius: 15px;
+
+        cursor: pointer;
+      }
+
+      /* Caption */
+      .caption {
+        margin-top: 10px;
+        font-size: 1.1rem;
+        color: white;
+      }
+
+      .flower {
+        position: fixed;
+        top: -50px;
+        font-size: 25px;
+        animation: fall linear forwards;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh);
+        }
+      }
+
+      #envelope {
+        width: 150px;
+        height: 100px;
+        background: #fff;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        flex-direction: column;
+        overflow: hidden;
+        transition: transform 1s ease;
+      }
+
+      #envelope.open {
+        transform: translate(-50%, -50%) scale(1.5) rotate(5deg);
+        border-radius: 20px;
+      }
+
+      #envelope span {
+        font-size: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" autoplay loop>
+      <source src="sita.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- HERO PAGE -->
+    <section id="heroPage">
+      <h1>🎂 Happy Birthday SITA 🌸</h1>
+      <br />
+      <h2 style="color: #ff4da6">Wishing you endless love & happiness</h2>
+      <br />
+      <h3>Click Start!</h3>
+
+      <button onclick="goToMemories()">Start</button>
+    </section>
+
+    <!-- MEMORIES PAGE -->
+    <section id="memoriesPage" class="hidden">
+      <h2>Memories 📸</h2>
+      <div id="slidesContainer">
+        <div class="slide">
+          <img src="Img1.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">Our first memory ❤️</div>
+        </div>
+        <div class="slide">
+          <img src="Img3.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">Your smile 😍</div>
+        </div>
+        <div class="slide">
+          <img src="Img2.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">Best moments ✨</div>
+        </div>
+        <div class="slide">
+          <img src="Img4.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">My Cutie 💖</div>
+        </div>
+        <div class="slide">
+          <img src="Img7.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">Hum Samajh Jayaenge💖</div>
+        </div>
+        <div class="slide">
+          <img src="Img5.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">Forever special 💖</div>
+        </div>
+
+        <div class="slide">
+          <img src="Img6.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">My Happiness 💖</div>
+        </div>
+        <div class="slide">
+          <img src="Img10.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">Efforts 😂😂😂</div>
+        </div>
+        <div class="slide">
+          <img src="Img11.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">😂😂😂</div>
+        </div>
+        <div class="slide">
+          <img src="Img8.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">MY SITA 💗🌸🌎</div>
+        </div>
+        <div class="slide">
+          <img src="Img9.jpeg" onclick="openFullscreen(this)" />
+          <div class="caption">Always Keep Smiling 💖</div>
+        </div>
+      </div>
+      <button id="messageBtn" class="hidden" onclick="askPassword()">
+        💌 For You
+      </button>
+    </section>
+
+    <!-- ENVELOPE ANIMATION -->
+    <div id="envelope" class="hidden">
+      <span>💌</span>
+      <p
+        style="
+          color: black;
+          font-weight: bold;
+          font-size: 1rem;
+          margin-top: 5px;
+        "
+      >
+        Opening...
+      </p>
+    </div>
+
+    <!-- MESSAGE PAGE -->
+    <section id="messagePage" class="hidden">
+      <h2>💖 Happy Birthday SITA 💖</h2>
+      <br /><br />
+      <p id="messageText">
+        Happy Birthday Sita 🎂 You are one of the most special people in my
+        life. Every moment with you means everything to me. I hope your day is
+        filled with happiness, love, and beautiful memories 💖
+        <br /><br />
+        From the moment you entered my life, everything changed for the better.
+        You are my joy in quiet moments, my comfort when things get tough, and
+        my laughter when life feels heavy. Every day with you is a new
+        adventure, full of little surprises, shared smiles, and memories I’ll
+        treasure forever. You are my confidant, my best friend, and the love I
+        never want to live without.
+        <br /><br />
+        Happy Birthday, my bestie, my joy, my everything. once again Happy Happy
+        Birthday SITA. 🎂💞
+      </p>
+      <button onclick="flowers()">Surprise 🌸</button>
+    </section>
+
+    <script>
+      const SECRET_PASSWORD = "2125";
+
+      const bgMusic = document.getElementById("bgMusic");
+
+      function goToMemories() {
+        document.getElementById("heroPage").classList.add("hidden");
+        document.getElementById("memoriesPage").classList.remove("hidden");
+        showNextImage(0);
+        bgMusic.play().catch(() => {});
+      }
+
+      // ===== SHOW IMAGES ONE BY ONE WITH FADE =====
+      const slides = document.querySelectorAll(".slide");
+      function showNextImage(i) {
+        if (i < slides.length) {
+          // Hide all slides
+          slides.forEach((slide) => {
+            slide.classList.remove("show");
+          });
+          // Show current slide with fade
+          slides[i].classList.add("show");
+
+          // Wait 1.5 seconds, then show next image
+          setTimeout(() => showNextImage(i + 1), 2000);
+        } else {
+          document.getElementById("messageBtn").classList.remove("hidden");
+        }
+      }
+
+      // ===== PASSWORD PROMPT =====
+      function askPassword() {
+        const passwordDiv = document.createElement("div");
+        passwordDiv.style.display = "flex";
+        passwordDiv.style.flexDirection = "column";
+        passwordDiv.style.alignItems = "center";
+        passwordDiv.style.marginTop = "20px";
+
+        const input = document.createElement("input");
+        input.type = "password";
+        input.placeholder = "Enter secret password";
+
+        const submitBtn = document.createElement("button");
+        submitBtn.textContent = "Unlock 💌";
+        submitBtn.onclick = () => {
+          if (input.value === SECRET_PASSWORD) showEnvelopeAnimation();
+          else {
+            alert("Wrong password! Try again 💔");
+            input.value = "";
+          }
+        };
+
+        passwordDiv.appendChild(input);
+        passwordDiv.appendChild(submitBtn);
+        document.getElementById("memoriesPage").appendChild(passwordDiv);
+        document.getElementById("messageBtn").disabled = true;
+      }
+
+      // ===== ENVELOPE OPENING =====
+      function showEnvelopeAnimation() {
+        const envelope = document.getElementById("envelope");
+        envelope.classList.remove("hidden");
+        setTimeout(() => envelope.classList.add("open"), 50);
+        setTimeout(() => {
+          envelope.classList.add("hidden");
+          envelope.classList.remove("open");
+          document.getElementById("memoriesPage").classList.add("hidden");
+          document.getElementById("messagePage").classList.remove("hidden");
+        }, 2000);
+      }
+
+      // ===== FLOWERS =====
+      function flowers() {
+        for (let i = 0; i < 100; i++) {
+          const f = document.createElement("div");
+          f.className = "flower";
+          f.innerHTML = "🌸";
+          f.style.left = Math.random() * 100 + "vw";
+          f.style.animationDuration = 2 + Math.random() * 3 + "s";
+          document.body.appendChild(f);
+          setTimeout(() => f.remove(), 5000);
+        }
+      }
+
+      // ===== FULLSCREEN IMAGE =====
+      function openFullscreen(img) {
+        const fs = document.createElement("div");
+        fs.style.position = "fixed";
+        fs.style.top = 0;
+        fs.style.left = 0;
+        fs.style.width = "100vw";
+        fs.style.height = "100vh";
+        fs.style.background = "rgba(0,0,0,0.95)";
+        fs.style.display = "flex";
+        fs.style.justifyContent = "center";
+        fs.style.alignItems = "center";
+        fs.style.cursor = "pointer";
+        const newImg = document.createElement("img");
+        newImg.src = img.src;
+        newImg.style.maxWidth = "90%";
+        newImg.style.maxHeight = "90%";
+        fs.appendChild(newImg);
+        fs.onclick = () => fs.remove();
+        document.body.appendChild(fs);
+      }
+    </script>
+  </body>
+</html>
